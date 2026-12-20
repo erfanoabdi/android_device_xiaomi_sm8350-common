@@ -5,7 +5,6 @@ icc-debug.ko
 gh_rm_drv.ko
 gh_dbl.ko
 gh_msgq.ko
-redriver.ko
 subsystem_sleep_stats.ko
 qti-regmap-debugfs.ko
 qcom_aoss.ko
