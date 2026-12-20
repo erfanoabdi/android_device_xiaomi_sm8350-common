@@ -46,7 +46,6 @@ on early-boot
     write /sys/kernel/boot_adsp/boot 1
     write /sys/kernel/boot_cdsp/boot 1
     write /sys/kernel/boot_slpi/boot 1
-    write /sys/devices/virtual/cvp/cvp/boot 1
 
 on boot
     # Set the io-scheduler to bfq on all mq support devices
@@ -81,3 +80,8 @@ service vendor.msm_irqbalance /vendor/bin/msm_irqbalance -f /system/vendor/etc/m
     class core
     user root
     group root
+
+# The CVP firmware load blocks for ~1.7 s; doing it in early-boot delayed audioserver
+# past system_server, which then cached an empty audio strategy list.
+on property:sys.boot_completed=1
+    write /sys/devices/virtual/cvp/cvp/boot 1
