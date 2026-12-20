@@ -103,6 +103,8 @@ BOARD_KERNEL_CMDLINE += swiotlb=0
 BOARD_KERNEL_CMDLINE += pcie_ports=compat
 BOARD_KERNEL_CMDLINE += iptable_raw.raw_before_defrag=1
 BOARD_KERNEL_CMDLINE += ip6table_raw.raw_before_defrag=1
+# the ABL splash handoff never completes the first command mode frame on 5.10
+BOARD_KERNEL_CMDLINE += msm_drm.sde_nosplash=1
 
 # Kernel modules
 first_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.first_stage))
