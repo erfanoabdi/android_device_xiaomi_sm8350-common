@@ -47,6 +47,10 @@ msm-geni-se.ko
 msm_geni_serial.ko
 phy-qcom-ufs.ko
 phy-qcom-ufs-qmp-v4-lahaina.ko
+crypto-qti-common.ko
+hwkm.ko
+crypto-qti-hwkm.ko
+ufshcd-crypto-qti.ko
 ufs_qcom.ko
 qcom_hwspinlock.ko
 smem.ko
