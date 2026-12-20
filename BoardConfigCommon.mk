@@ -132,7 +132,8 @@ TARGET_KERNEL_EXT_MODULES := \
     xiaomi/fingerprint \
     xiaomi/focaltech_touch \
     xiaomi/haptics \
-    xiaomi/nfc
+    xiaomi/nfc \
+    xiaomi/thermal
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072
