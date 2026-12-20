@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -29,6 +31,31 @@ namespace_imports = [
 ]
 
 
+# 5.10 has no msm-5.4 devfreq bw/memlat nodes and no sched_prefer_spread; drop them and the boosts that vote on them.
+def perf_5_10_fixup(ctx, file, file_path, *args, **kwargs):
+    with open(file_path, 'r', newline='', encoding='utf-8') as f:
+        data = f.read()
+
+    data = data.replace('/sys/module/msm_performance/parameters/', '/sys/kernel/msm_performance/parameters/')
+    data = re.sub(r'^[^\n]*(?:/sys/class/devfreq/(?!3d00|kgsl)|bus_dcvs|sched_prefer_spread)[^\n]*\n', '', data, flags=re.M)
+
+    def dead(op):
+        major, minor = (op >> 22) & 0xFF, (op >> 14) & 0xFF
+        return major in (0x6, 0xC, 0xD, 0xE) or (major, minor) in ((0xA, 0x5), (0xA, 0x6), (0x3, 0x2A))
+
+    def prune(m):
+        t = [x.strip() for x in m.group(1).split(',')]
+        if len(t) % 2 or not any(dead(int(t[i], 16)) for i in range(0, len(t), 2)):
+            return m.group(0)
+        keep = [x for i in range(0, len(t), 2) if not dead(int(t[i], 16)) for x in t[i:i + 2]]
+        return 'Resources="' + ', '.join(keep) + '"'
+
+    data = re.sub(r'Resources="([^"]*)"', prune, data)
+
+    with open(file_path, 'w', newline='', encoding='utf-8') as f:
+        f.write(data)
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
@@ -44,6 +71,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/etc/perf/commonresourceconfigs.xml',
+        'vendor/etc/perf/targetresourceconfigs.xml',
+        'vendor/etc/perf/perfboostsconfig.xml',
+    ): blob_fixup()
+        .call(perf_5_10_fixup),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
