@@ -173,6 +173,13 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.sensors.xiaomi.udfps=true
 endif
 
+# Double tap to wake sensor (LineageOS xiaomi sensors subhal)
+PRODUCT_PACKAGES += \
+    sensors.xiaomi.v2
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.sensors.xiaomi.double_tap=true
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
