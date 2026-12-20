@@ -84,9 +84,12 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_BOOT_HEADER_VERSION := 3
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
-TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE)
+TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_PRODUCT=$(PRODUCT_DEVICE) CROSS_COMPILE=aarch64-linux-gnu-
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8350
-TARGET_KERNEL_CONFIG := vendor/lahaina-qgki_defconfig vendor/debugfs.config vendor/xiaomi_QGKI.config
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/lahaina_GKI.config \
+    vendor/$(PRODUCT_DEVICE)_GKI.config
 
 BOARD_KERNEL_CMDLINE += androidboot.console=ttyMSM0
 BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom
@@ -101,6 +104,36 @@ BOARD_KERNEL_CMDLINE += swiotlb=0
 BOARD_KERNEL_CMDLINE += pcie_ports=compat
 BOARD_KERNEL_CMDLINE += iptable_raw.raw_before_defrag=1
 BOARD_KERNEL_CMDLINE += ip6table_raw.raw_before_defrag=1
+
+# Kernel modules
+first_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.first_stage))
+second_stage_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.second_stage))
+vendor_dlkm_exclusive_modules := $(strip $(shell cat $(COMMON_PATH)/modules.list.vendor_dlkm))
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD += $(first_stage_modules)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += $(first_stage_modules) $(second_stage_modules)
+BOARD_VENDOR_KERNEL_MODULES_LOAD += $(second_stage_modules) $(vendor_dlkm_exclusive_modules)
+
+BOOT_KERNEL_MODULES += $(first_stage_modules) $(second_stage_modules)
+
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8350-modules
+TARGET_KERNEL_EXT_MODULES := \
+    xiaomi/mi_disp_notifier \
+    xiaomi/xiaomi_touch \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/datarmnet-ext/offload \
+    qcom/opensource/datarmnet-ext/shs \
+    qcom/opensource/display-drivers \
+    qcom/opensource/video-driver \
+    qcom/opensource/wlan/qcacld-3.0 \
+    xiaomi/charger \
+    xiaomi/fingerprint \
+    xiaomi/focaltech_touch \
+    xiaomi/haptics \
+    xiaomi/nfc
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072
