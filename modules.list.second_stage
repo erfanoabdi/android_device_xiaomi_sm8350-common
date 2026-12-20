@@ -50,6 +50,7 @@ msm_ext_display.ko
 icnss2.ko
 qdss_bridge.ko
 memlat.ko
+bwmon.ko
 qcom_logbuf_vendor_hooks.ko
 panel_event_notifier.ko
 qcom_sync_file.ko
@@ -177,3 +178,4 @@ qrtr.ko
 service-notifier.ko
 service-locator.ko
 us_prox_iio.ko
+diagchar.ko

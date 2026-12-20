@@ -125,14 +125,15 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/datarmnet/core \
     qcom/opensource/datarmnet-ext/offload \
     qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/display-drivers \
+    qcom/opensource/display-drivers/msm \
     qcom/opensource/video-driver \
     qcom/opensource/wlan/qcacld-3.0 \
-    xiaomi/charger \
-    xiaomi/fingerprint \
+    qcom/opensource/diag \
     xiaomi/focaltech_touch \
-    xiaomi/haptics \
+    xiaomi/fingerprint \
+    xiaomi/charger \
     xiaomi/nfc \
+    xiaomi/haptics \
     xiaomi/thermal
 
 # Partitions
