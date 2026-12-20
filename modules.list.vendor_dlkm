@@ -32,3 +32,4 @@ native_dlkm.ko
 platform_dlkm.ko
 nfc_i2c.ko
 fpc1020_tee.ko
+wlan.ko

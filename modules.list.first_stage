@@ -24,6 +24,7 @@ qcom_pm8008-regulator.ko
 rpmh-regulator.ko
 refgen.ko
 stub-regulator.ko
+qti-fixed-regulator.ko
 clk-dummy.ko
 clk-qcom.ko
 clk-aop-qmp.ko

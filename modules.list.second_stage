@@ -16,6 +16,8 @@ pci-msm-drv.ko
 bam_dma.ko
 gpi.ko
 mdt_loader.ko
+peripheral-loader.ko
+subsys-pil-tz.ko
 cdsp-loader.ko
 qcom_ramdump.ko
 pdr_interface.ko
@@ -60,6 +62,9 @@ rdbg.ko
 msm_kgsl.ko
 zram.ko
 hdcp.ko
+ion_core.ko
+ion_sys_heap.ko
+msm_ion_heaps.ko
 qseecom-mod.ko
 qcom-i2c-pmic.ko
 sg.ko
@@ -67,6 +72,7 @@ spi-msm-geni.ko
 spmi-pmic-arb-debug.ko
 spmi-glink-debug.ko
 cnss2.ko
+cfg80211.ko
 cnss_utils.ko
 wlan_firmware_service.ko
 cnss_plat_ipc_qmi_svc.ko
@@ -170,3 +176,4 @@ reboot-mode.ko
 qrtr.ko
 service-notifier.ko
 service-locator.ko
+us_prox_iio.ko
